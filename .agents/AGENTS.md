@@ -92,6 +92,7 @@ C:\OneDrive\DevContainers\opt\                      /opt/
 2. **rootfs / homefs / workspacefs ツリーマッピング規則**:
    - シンボリックリンク配布用の資産は、配布先と同じツリー構造（コンテナルート `/` 直下への配置は `/opt/<feature>/rootfs/`、ユーザーホーム `$HOME` 直下への配置は `/opt/<feature>/homefs/`、ワークスペースフォルダ `${containerWorkspaceFolder}` 直下への配置は `/opt/<feature>/workspacefs/`）に配置してください。
    - `workspacefs` 配下の資産は、ワークスペース内の既存通常ファイル（実体ファイル）を誤って破壊しないよう安全保護（上書きスキップ）されます。
+   - 共通配布用ドキュメント／`.agents` 資産は `/opt/<feature>/workspacefs/{docs,.agents}/` に配置してください。未マウントの `/opt/<feature>/{docs,.agents}/` はホスト側の Volume マウント阻害を防ぐため `link-features` により既存エントリを `.unmounted.bak` へ退避した上で `chmod 555` で保護されており、ツールからの書き込み試行時は `gemini-pre-tool-use` により `workspacefs` 配下へ自動リダイレクトされます。
    - CLI ツールは拡張子（`.py` や `.sh`）を付けず、適切な shebang（`#!/usr/bin/env python3` 等）と実行権限（`chmod +x`）を付与してコマンド名そのもので配置してください。
 3. **フックのドロップイン定義規則（Git / Antigravity）**:
    - 各 Feature が提供するライフサイクルフックは、個別スクリプトで直接登録せず、`/opt/<feature>/hooks/` 配下のファイルとして定義してください（`gemini-tools` の `link-features` により自動で一括マージ・設定されます）。

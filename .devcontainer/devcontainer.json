@@ -6,7 +6,7 @@
     "ghcr.io/devcontainers/features/python:1": {
       "version": "latest"
     },
-    "ghcr.io/kon0505-cloud/devcontainer-loaders/gemini-tools:1": {}
+    "ghcr.io/kon0505-cloud/devcontainer-loaders/gemini-tools:1.0.5": {}
   },
   "customizations": {
     "vscode": {
@@ -20,3 +20,4 @@
   },
   "postCreateCommand": "pwsh -Command 'Install-Module -Name PSScriptAnalyzer, Pester -Force -Scope CurrentUser'"
 }
+

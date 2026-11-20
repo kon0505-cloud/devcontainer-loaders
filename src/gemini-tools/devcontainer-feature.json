@@ -1,6 +1,6 @@
 {
   "id": "gemini-tools",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "name": "My Gemini Tools",
   "description": "Common Gemini data mounts, scripts, and lifecycle hooks",
   "mounts": [
@@ -44,7 +44,8 @@
     }
   },
   "containerEnv": {
-    "TZ": "Asia/Tokyo"
+    "TZ": "Asia/Tokyo",
+    "CONTAINER_WORKSPACE_FOLDER": "${containerWorkspaceFolder}"
   },
   "postCreateCommand": "if [ -f /opt/gemini-tools/devcontainer-hooks/post-create.sh ]; then bash /opt/gemini-tools/devcontainer-hooks/post-create.sh; fi",
   "postStartCommand": "if [ -f /opt/gemini-tools/devcontainer-hooks/post-start.sh ]; then bash /opt/gemini-tools/devcontainer-hooks/post-start.sh; fi",

@@ -1,0 +1,1 @@
+/opt/gemini-tools/workspacefs/docs/PROMPT_TEMPLATE_ENGINE_SPEC.md

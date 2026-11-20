@@ -1,0 +1,1 @@
+/opt/gemini-tools/workspacefs/docs/SUBAGENT_GUIDANCE_TEST_HARNESS_SPEC.md
