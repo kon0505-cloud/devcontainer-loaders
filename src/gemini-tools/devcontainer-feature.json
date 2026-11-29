@@ -1,6 +1,6 @@
 {
   "id": "gemini-tools",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "name": "My Gemini Tools",
   "description": "Common Gemini data mounts, scripts, and lifecycle hooks",
   "mounts": [
@@ -30,8 +30,33 @@
       "type": "bind"
     },
     {
+      "source": "devcontainer-node_modules-gemini-tools",
+      "target": "/opt/gemini-tools/node_modules",
+      "type": "volume"
+    },
+    {
+      "source": "devcontainer-docs-gemini-tools",
+      "target": "/opt/gemini-tools/docs",
+      "type": "volume"
+    },
+    {
+      "source": "devcontainer-agents-gemini-tools",
+      "target": "/opt/gemini-tools/.agents",
+      "type": "volume"
+    },
+    {
+      "source": "devcontainer-git-gemini-tools",
+      "target": "/opt/gemini-tools/.git",
+      "type": "volume"
+    },
+    {
       "source": "${localEnv:SystemDrive}/OneDrive/DevContainers/opt/gemini-tools",
       "target": "/opt/gemini-tools",
+      "type": "bind"
+    },
+    {
+      "source": "${localEnv:SystemDrive}/OneDrive/DevContainers/bare",
+      "target": "/var/git-bare",
       "type": "bind"
     }
   ],

@@ -6,8 +6,25 @@
     "ghcr.io/devcontainers/features/python:1": {
       "version": "latest"
     },
-    "ghcr.io/kon0505-cloud/devcontainer-loaders/gemini-tools:1.0.5": {}
+    "ghcr.io/kon0505-cloud/devcontainer-loaders/gemini-tools:1.0.6": {}
   },
+  "mounts": [
+    {
+      "source": "${localEnv:SystemDrive}/OneDrive/DevContainers/opt/gemini-tools/.devcontainer/src",
+      "target": "${containerWorkspaceFolder}/src/gemini-tools",
+      "type": "bind"
+    },
+    {
+      "source": "${localEnv:SystemDrive}/OneDrive/DevContainers/opt/novel-tools/.devcontainer/src",
+      "target": "${containerWorkspaceFolder}/src/novel-tools",
+      "type": "bind"
+    },
+    {
+      "source": "${localEnv:SystemDrive}/OneDrive/DevContainers/opt/rp-chat-ui/.devcontainer/src",
+      "target": "${containerWorkspaceFolder}/src/rp-chat-ui",
+      "type": "bind"
+    }
+  ],
   "customizations": {
     "vscode": {
       "extensions": [
@@ -20,4 +37,3 @@
   },
   "postCreateCommand": "pwsh -Command 'Install-Module -Name PSScriptAnalyzer, Pester -Force -Scope CurrentUser'"
 }
-

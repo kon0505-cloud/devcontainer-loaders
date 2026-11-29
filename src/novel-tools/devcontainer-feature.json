@@ -1,9 +1,29 @@
 {
   "id": "novel-tools",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": "My Novel Tools",
   "description": "小説の執筆に役立つスクリプトをまとめたフォルダ",
   "mounts": [
+    {
+      "source": "devcontainer-node_modules-novel-tools",
+      "target": "/opt/novel-tools/node_modules",
+      "type": "volume"
+    },
+    {
+      "source": "devcontainer-docs-novel-tools",
+      "target": "/opt/novel-tools/docs",
+      "type": "volume"
+    },
+    {
+      "source": "devcontainer-agents-novel-tools",
+      "target": "/opt/novel-tools/.agents",
+      "type": "volume"
+    },
+    {
+      "source": "devcontainer-git-novel-tools",
+      "target": "/opt/novel-tools/.git",
+      "type": "volume"
+    },
     {
       "source": "${localEnv:SystemDrive}/OneDrive/DevContainers/opt/novel-tools",
       "target": "/opt/novel-tools",
@@ -20,4 +40,3 @@
   },
   "postStartCommand": "if [ -f /opt/novel-tools/devcontainer-hooks/post-start.sh ]; then bash /opt/novel-tools/devcontainer-hooks/post-start.sh; fi"
 }
-
