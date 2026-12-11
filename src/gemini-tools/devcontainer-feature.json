@@ -1,34 +1,9 @@
 {
   "id": "gemini-tools",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "name": "My Gemini Tools",
   "description": "Common Gemini data mounts, scripts, and lifecycle hooks",
   "mounts": [
-    {
-      "source": "devcontainer-gemini-data-${devcontainerId}",
-      "target": "/var/gemini-data",
-      "type": "volume"
-    },
-    {
-      "source": "devcontainer-node_modules-${devcontainerId}",
-      "target": "${containerWorkspaceFolder}/node_modules",
-      "type": "volume"
-    },
-    {
-      "source": "devcontainer-docs-${devcontainerId}",
-      "target": "${containerWorkspaceFolder}/docs",
-      "type": "volume"
-    },
-    {
-      "source": "devcontainer-agents-${devcontainerId}",
-      "target": "${containerWorkspaceFolder}/.agents",
-      "type": "volume"
-    },
-    {
-      "source": "${localEnv:USERPROFILE}/.gitconfig",
-      "target": "/var/host-gitconfig",
-      "type": "bind"
-    },
     {
       "source": "devcontainer-node_modules-gemini-tools",
       "target": "/opt/gemini-tools/node_modules",
@@ -53,24 +28,14 @@
       "source": "${localEnv:SystemDrive}/OneDrive/DevContainers/opt/gemini-tools",
       "target": "/opt/gemini-tools",
       "type": "bind"
-    },
-    {
-      "source": "${localEnv:SystemDrive}/OneDrive/DevContainers/bare",
-      "target": "/var/git-bare",
-      "type": "bind"
     }
   ],
   "customizations": {
     "vscode": {
       "extensions": [
-        "google.google-antigravity",
-        "natqe.reload"
+        "google.google-antigravity"
       ]
     }
-  },
-  "containerEnv": {
-    "TZ": "Asia/Tokyo",
-    "CONTAINER_WORKSPACE_FOLDER": "${containerWorkspaceFolder}"
   },
   "postCreateCommand": "if [ -f /opt/gemini-tools/devcontainer-hooks/post-create.sh ]; then bash /opt/gemini-tools/devcontainer-hooks/post-create.sh; fi",
   "postStartCommand": "if [ -f /opt/gemini-tools/devcontainer-hooks/post-start.sh ]; then bash /opt/gemini-tools/devcontainer-hooks/post-start.sh; fi",

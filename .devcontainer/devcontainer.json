@@ -1,12 +1,18 @@
 {
-  "name": "devcontainer-loaders",
-  "image": "mcr.microsoft.com/devcontainers/javascript-node:24-bookworm",
+  "name": "${containerWorkspaceFolderBasename}",
+  "image": "mcr.microsoft.com/devcontainers/python:3-bookworm",
   "features": {
-    "ghcr.io/devcontainers/features/powershell:2": {},
-    "ghcr.io/devcontainers/features/python:1": {
-      "version": "latest"
+    "ghcr.io/devcontainers/features/node:2": {
+      "version": "24"
     },
-    "ghcr.io/kon0505-cloud/devcontainer-loaders/gemini-tools:1.0.6": {}
+    "ghcr.io/kon0505-cloud/devcontainer-loaders/gemini-tools:1.0.7": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "natqe.reload"
+      ]
+    }
   },
   "mounts": [
     {
@@ -23,17 +29,54 @@
       "source": "${localEnv:SystemDrive}/OneDrive/DevContainers/opt/rp-chat-ui/.devcontainer/src",
       "target": "${containerWorkspaceFolder}/src/rp-chat-ui",
       "type": "bind"
+    },
+    {
+      "source": "devcontainer-node_modules-${containerWorkspaceFolderBasename}",
+      "target": "${containerWorkspaceFolder}/node_modules",
+      "type": "volume"
+    },
+    {
+      "source": "devcontainer-docs-${containerWorkspaceFolderBasename}",
+      "target": "${containerWorkspaceFolder}/docs",
+      "type": "volume"
+    },
+    {
+      "source": "devcontainer-agents-${containerWorkspaceFolderBasename}",
+      "target": "${containerWorkspaceFolder}/.agents",
+      "type": "volume"
+    },
+    {
+      "source": "devcontainer-gemini-data-${containerWorkspaceFolderBasename}",
+      "target": "/var/gemini-data",
+      "type": "volume"
+    },
+    {
+      "source": "devcontainer-git-config-${containerWorkspaceFolderBasename}",
+      "target": "/var/git-config",
+      "type": "volume"
+    },
+    {
+      "source": "${localEnv:USERPROFILE}/.gitconfig",
+      "target": "/var/host-gitconfig",
+      "type": "bind"
+    },
+    {
+      "source": "${localEnv:SystemDrive}/OneDrive/DevContainers/bare",
+      "target": "/var/git-bare",
+      "type": "bind"
     }
   ],
-  "customizations": {
-    "vscode": {
-      "extensions": [
-        "ms-vscode.powershell"
-      ],
-      "settings": {
-        "powershell.powerShellDefaultVersion": "PowerShell"
-      }
-    }
-  },
-  "postCreateCommand": "pwsh -Command 'Install-Module -Name PSScriptAnalyzer, Pester -Force -Scope CurrentUser'"
+  "containerEnv": {
+    "EDITOR": "code --wait",
+    "GIT_EDITOR": "code --wait",
+    "LANG": "C.UTF-8",
+    "OPT_FS_WORKSPACE_DIR": "${containerWorkspaceFolder}",
+    "OPT_FS_WORKSPACE_HOST_DIR": "${localWorkspaceFolder}",
+    "OPT_FS_WORKSPACE_NAME": "${containerWorkspaceFolderBasename}",
+    "TEMP": "/tmp",
+    "TMP": "/tmp",
+    "TMPDIR": "/tmp",
+    "TZ": "Asia/Tokyo"
+  }
 }
+

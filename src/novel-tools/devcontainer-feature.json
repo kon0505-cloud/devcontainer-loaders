@@ -1,6 +1,6 @@
 {
   "id": "novel-tools",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "name": "My Novel Tools",
   "description": "小説の執筆に役立つスクリプトをまとめたフォルダ",
   "mounts": [
@@ -33,8 +33,7 @@
   "customizations": {
     "vscode": {
       "extensions": [
-        "3w36zj6.textlint",
-        "ritwickdey.liveserver"
+        "3w36zj6.textlint"
       ]
     }
   },
