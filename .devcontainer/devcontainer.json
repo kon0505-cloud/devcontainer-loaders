@@ -5,7 +5,7 @@
     "ghcr.io/devcontainers/features/node:2": {
       "version": "24"
     },
-    "ghcr.io/kon0505-cloud/devcontainer-loaders/gemini-tools:1.0.7": {}
+    "ghcr.io/kon0505-cloud/devcontainer-loaders/gemini-tools:1.0.8": {}
   },
   "customizations": {
     "vscode": {
